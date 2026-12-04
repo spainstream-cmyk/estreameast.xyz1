@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <title>Watch Live Stream — StreamEast</title>
+    <meta name="description" content="Watch live sports streams in HD on StreamEast.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#090d14">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2303150e' font-family='Arial,sans-serif' font-weight='900' font-size='28'%3ESE%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://flyembed-panel.pages.dev">
+    <link rel="dns-prefetch" href="https://flyembed-panel.pages.dev">
+    <link rel="preconnect" href="https://flyembed.sbs">
+    <link rel="dns-prefetch" href="https://flyembed.sbs">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand" aria-label="StreamEast home">
+                <span class="brand-mark">SE</span>
+                <span class="brand-name">Stream<em>East</em></span>
+            </a>
+
+            <nav class="topbar-nav" aria-label="Sports categories">
+                <a href="index.html" class="topbar-link">All</a>
+                <a href="index.html?filter=live" class="topbar-link">Live</a>
+                <a href="index.html?filter=nfl" class="topbar-link">NFL</a>
+                <a href="index.html?filter=cfb" class="topbar-link">NCAAF</a>
+                <a href="index.html?filter=nba" class="topbar-link">NBA</a>
+                <a href="index.html?filter=nhl" class="topbar-link">NHL</a>
+                <a href="index.html?filter=soccer" class="topbar-link">Soccer</a>
+                <a href="index.html?filter=motor" class="topbar-link">F1</a>
+            </nav>
+
+            <span class="topbar-live" id="topbarLiveBadge">Live</span>
+        </div>
+
+        <!-- ═══ Partner Brand Strip ═══ -->
+        <div class="brand-strip">
+            <div class="brand-strip-inner">
+                <span class="brand-strip-label">Partners:</span>
+                <a href="index.html" class="brand-pill is-current">StreamEast</a>
+                <a href="https://methstreams.com" class="brand-pill" target="_blank" rel="nofollow noopener">MethStreams</a>
+                <a href="https://crackstreams.com" class="brand-pill" target="_blank" rel="nofollow noopener">CrackStreams</a>
+                <a href="https://buffstreams.com" class="brand-pill" target="_blank" rel="nofollow noopener">BuffStreams</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container page-layout">
+
+        <!-- ═══ Left Sticky 160×600 Ad ═══ -->
+        <aside class="sidebar sidebar-left" aria-label="Left Sidebar Advertisement">
+            <div class="sidebar-sticky-ad" data-ad-dismissible>
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-160x600" id="ad-watch-left-160x600">
+                    <button type="button" class="ad-close-btn" data-close-ad aria-label="Close advertisement">&times;</button>
+                    <!-- Paste your 160x600 left sidebar ad code here -->
+                    <strong>160 &times; 600</strong>
+                    <span>Left Skyscraper</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ═══ Main Player Column ═══ -->
+        <main class="main-col">
+            <div class="watch-breadcrumb">
+                <a href="index.html" class="back-link">&larr; Back to Schedule</a>
+                <span class="section-date" id="sectionDate">Today</span>
+            </div>
+
+            <!-- 728x90 Leaderboard Ad Space -->
+            <aside class="ad-banner-wrap" aria-label="Leaderboard Advertisement">
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-728x90" id="ad-watch-top-728x90">
+                    <strong>Ad Space — 728 &times; 90</strong>
+                    <span>Leaderboard placement</span>
+                </div>
+            </aside>
+
+            <section class="watch-card" id="watch-player-box" aria-live="polite">
+                <div class="watch-header">
+                    <div class="watch-title-group">
+                        <div class="watch-league-line">
+                            <img class="watch-league-icon" id="watchLeagueIcon" src="" alt="" hidden>
+                            <span class="watch-league-name" id="watchLeagueName">Loading match...</span>
+                        </div>
+                        <h1 class="watch-title" id="watchTitle">Loading Live Stream...</h1>
+                        <div class="watch-teams" id="watchTeams" hidden></div>
+                    </div>
+                    <div class="watch-meta-right">
+                        <span class="us-status" id="watchStatusBadge">Loading</span>
+                    </div>
+                </div>
+
+                <div class="watch-toolbar">
+                    <div class="watch-sources" id="watchSources"></div>
+                    <div class="watch-actions">
+                        <button type="button" class="watch-btn" id="watchReloadBtn">Reload Player</button>
+                        <a class="watch-btn" id="watchExternalBtn" href="#" target="_blank" rel="nofollow noopener">Open Tab</a>
+                    </div>
+                </div>
+
+                <div class="watch-player-wrap">
+                    <iframe id="watchFrame" src="about:blank" allowfullscreen allow="autoplay; fullscreen; encrypted-media"></iframe>
+                    <div class="watch-player-placeholder" id="watchPlaceholder">
+                        <b>Loading stream player...</b>
+                        <span>Fetching event details from the live schedule.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 468x60 Below-Player Ad Space -->
+            <aside class="ad-inline-wrap" aria-label="Banner Advertisement">
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-468x60" id="ad-watch-468x60">
+                    <strong>Ad Space — 468 &times; 60</strong>
+                    <span>Below-player banner placement</span>
+                </div>
+            </aside>
+
+            <section class="matches-section">
+                <div class="section-head">
+                    <h2 class="section-title">More Live &amp; Upcoming Matches</h2>
+                </div>
+                <div id="watch-related-box">
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ═══ Right Sticky 160×600 Ad ═══ -->
+        <aside class="sidebar sidebar-right" aria-label="Right Sidebar Advertisement">
+            <div class="sidebar-sticky-ad" data-ad-dismissible>
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-160x600" id="ad-watch-right-160x600">
+                    <button type="button" class="ad-close-btn" data-close-ad aria-label="Close advertisement">&times;</button>
+                    <!-- Paste your 160x600 right sidebar ad code here -->
+                    <strong>160 &times; 600</strong>
+                    <span>Right Skyscraper</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-brand">
+            <span class="brand-mark">SE</span>
+            <span class="footer-title">StreamEast</span>
+        </div>
+        <p class="footer-tag">StreamEast — live sports schedule and HD streams for NFL, NCAAF, NBA, NHL, Formula 1, and global soccer.</p>
+        <p class="footer-copy">&copy; 2026 StreamEast. All rights reserved.</p>
+    </footer>
+
+    <!-- Sticky Bottom Floating 728x90 Ad Space -->
+    <div class="ad-floating" id="floatingAd" role="complementary" aria-label="Sticky Floating Advertisement">
+        <div class="ad-floating-inner" id="ad-floating-728x90">
+            <span class="ad-floating-tag">Sticky Ad</span>
+            <button type="button" class="ad-floating-close" id="floatingAdClose" aria-label="Close advertisement">&times;</button>
+            <!-- Paste your sticky floating 728x90 ad code here -->
+            <strong>Sticky Floating Ad Space — 728 &times; 90</strong>
+            <span>Pinned bottom banner placement</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

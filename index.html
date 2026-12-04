@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <title>StreamEast — Live Sports Schedule &amp; HD Streams</title>
+    <meta name="description" content="StreamEast — watch live NFL, NCAAF, NBA, NHL, Formula 1 and global soccer streams in HD with a clean real-time schedule.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#090d14">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2303150e' font-family='Arial,sans-serif' font-weight='900' font-size='28'%3ESE%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://flyembed-panel.pages.dev">
+    <link rel="dns-prefetch" href="https://flyembed-panel.pages.dev">
+    <link rel="preconnect" href="https://flyembed.sbs">
+    <link rel="dns-prefetch" href="https://flyembed.sbs">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand" aria-label="StreamEast home">
+                <span class="brand-mark">SE</span>
+                <span class="brand-name">Stream<em>East</em></span>
+            </a>
+
+            <nav class="topbar-nav" aria-label="Sports categories">
+                <a href="index.html" class="topbar-link is-active" data-nav-filter="">All</a>
+                <a href="index.html?filter=live" class="topbar-link" data-nav-filter="live">Live</a>
+                <a href="index.html?filter=nfl" class="topbar-link" data-nav-filter="nfl">NFL</a>
+                <a href="index.html?filter=cfb" class="topbar-link" data-nav-filter="cfb">NCAAF</a>
+                <a href="index.html?filter=nba" class="topbar-link" data-nav-filter="nba">NBA</a>
+                <a href="index.html?filter=nhl" class="topbar-link" data-nav-filter="nhl">NHL</a>
+                <a href="index.html?filter=soccer" class="topbar-link" data-nav-filter="soccer">Soccer</a>
+                <a href="index.html?filter=motor" class="topbar-link" data-nav-filter="motor">F1</a>
+            </nav>
+
+            <span class="topbar-live" id="topbarLiveBadge">Live</span>
+        </div>
+        
+           </header>
+
+    <div class="container page-layout">
+
+        <!-- ═══ Left Sticky 160×600 Ad ═══ -->
+        <aside class="sidebar sidebar-left" aria-label="Left Sidebar Advertisement">
+            <div class="sidebar-sticky-ad" data-ad-dismissible>
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-160x600" id="ad-left-160x600">
+                    <button type="button" class="ad-close-btn" data-close-ad aria-label="Close advertisement">&times;</button>
+                    <script>
+                      atOptions = {
+                        'key' : '0c1035914bca0cbf0a11ba6fa3bca62d',
+                        'format' : 'iframe',
+                        'height' : 600,
+                        'width' : 160,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://czernik.org/22/0c1035914bca0cbf0a11ba6fa3bca62d"></script>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ═══ Main Content Column ═══ -->
+        <main class="main-col">
+            <section class="hero-card">
+                <h1>StreamEast, MethStreams, CrackStreams &amp; BuffStreams — <span class="accent">Live Sports</span> Schedule</h1>
+                <p class="subtitle">Watch NFL, NCAAF, NBA, NHL, Formula 1 and global soccer streams in HD. Live kickoff times adjusted to your timezone with zero sign-up required. Discover top alternatives like NFLBite, NFLWebcast, NBABite, and CFBStreams.</p>
+            </section>
+
+            <section class="matches-section">
+                <div class="section-head">
+                    <h2 class="section-title">Today's Matches</h2>
+                    <div class="section-controls">
+                        <input type="search" id="matchSearch" class="search-input" placeholder="Search team or league..." aria-label="Search matches">
+                        <span class="section-date" id="sectionDate">Today</span>
+                    </div>
+                </div>
+
+                <!-- Category Filter Chips -->
+                <div class="chips-wrap">
+                    <div class="us-chips" id="allChips"></div>
+                </div>
+
+                <!-- 728x90 Leaderboard Ad Space -->
+                <aside class="ad-banner-wrap" aria-label="Leaderboard Advertisement">
+                    <span class="ad-label">Advertisement</span>
+                    <div class="ad-box ad-728x90" id="ad-top-728x90">
+                        <script>
+                          atOptions = {
+                            'key' : '67863769b921e42cef46831ec096697b',
+                            'format' : 'iframe',
+                            'height' : 90,
+                            'width' : 728,
+                            'params' : {}
+                          };
+                        </script>
+                        <script data-cfasync="false" src="https://czernik.org/22/67863769b921e42cef46831ec096697b"></script>
+                    </div>
+                </aside>
+
+                <div id="all-matches-box">
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                    <div class="us-skeleton"></div>
+                </div>
+            </section>
+
+            <!-- 468x60 In-Page Ad Space -->
+            <aside class="ad-inline-wrap" aria-label="Banner Advertisement">
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-468x60" id="ad-inline-468x60">
+                    <script>
+                      atOptions = {
+                        'key' : 'f7139bd44eb86fbaebe9c4f35dd2277f',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://czernik.org/22/f7139bd44eb86fbaebe9c4f35dd2277f"></script>
+                </div>
+            </aside>
+
+            <section class="features" aria-label="Why StreamEast">
+                <div class="feature">
+                    <b>HD Streams</b>
+                    <span>Clear 720p and 1080p broadcasts across every major league.</span>
+                </div>
+                <div class="feature">
+                    <b>Live Priority</b>
+                    <span>Active games automatically surface at the top of the schedule.</span>
+                </div>
+                <div class="feature">
+                    <b>Any Device</b>
+                    <span>Works smoothly on desktop, mobile, tablet, and smart TV browsers.</span>
+                </div>
+                <div class="feature">
+                    <b>Auto Refresh</b>
+                    <span>Match statuses and local kickoff times update every 60 seconds.</span>
+                </div>
+            </section>
+
+            <article class="about-section">
+                <h2>StreamEast Guide — Live Sports Streaming Schedule &amp; Match Hub</h2>
+                <p>
+                    Finding reliable, up-to-date kickoff times and active stream links across multiple leagues should not require opening a dozen different websites. <strong>StreamEast</strong> brings live and upcoming sports broadcasts into one minimal, distraction-free schedule designed for speed and clarity. Whether you are checking an afternoon Formula 1 session, following evening European football fixtures, or tuning into late-night North American pro sports, every event on today's slate is organized in a single chronological feed.
+                </p>
+                <p>
+                    Unlike cluttered directories filled with broken links and confusing navigation, StreamEast keeps the entire match board focused on what matters most: live availability, accurate start times, and instant access to each game's dedicated player page. Every match timestamp automatically converts to your device's local timezone so you never have to calculate UTC offsets or wonder when tip-off or puck drop begins.
+                </p>
+
+                <h3>Comprehensive League &amp; Tournament Coverage</h3>
+                <p>
+                    Daily sports calendars span multiple continents and overlapping broadcast windows. StreamEast pulls live schedule feeds across major North American, European, and international competitions into one unified directory. From NFL prime-time matchups and NBA playoff series to NHL face-offs, Formula 1 Grand Prix weekends, and global soccer leagues like the Premier League and La Liga, everything is organized under one roof.
+                </p>
+
+                <h3>Alternative Live Sports Streaming Sites</h3>
+                <p>
+                    StreamEast is one of several well-known destinations for live sports. If you are searching for alternatives or companion platforms, these sites offer similar schedules and streams for specific leagues and general sports coverage.
+                </p>
+
+                <div class="brand-links-grid">
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">📡</span>
+                        <span class="brand-link-body">
+                            <b>MethStreams</b>
+                            <span>General live sports streams across NFL, NBA, soccer, and more.</span>
+                        </span>
+                    </a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">🔥</span>
+                        <span class="brand-link-body">
+                            <b>CrackStreams</b>
+                            <span>Popular multi-sport streaming hub with NFL, NBA, UFC, and boxing.</span>
+                        </span>
+                    </a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">📺</span>
+                        <span class="brand-link-body">
+                            <b>BuffStreams</b>
+                            <span>Widely used live stream aggregator for major US and global sports.</span>
+                        </span>
+                    </a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">🏈</span>
+                        <span class="brand-link-body">
+                            <b>NFLBite</b>
+                            <span>Dedicated NFL live streams, weekly slates, and playoff coverage.</span>
+                        </span>
+                    </a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">🎙️</span>
+                        <span class="brand-link-body">
+                            <b>NFLWebcast</b>
+                            <span>Alternate NFL webcast feeds and game-day schedules.</span>
+                        </span>
+                    </a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">🏀</span>
+                        <span class="brand-link-body">
+                            <b>NBABite</b>
+                            <span>NBA regular season, playoffs, and Finals streams in HD.</span>
+                        </span>
+                    </a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener">
+                        <span class="brand-link-icon">🏟️</span>
+                        <span class="brand-link-body">
+                            <b>CFBStreams</b>
+                            <span>College football streams, bowl games, and conference championships.</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- ═══ Detailed Keyword Paragraphs ═══ -->
+                <h3>MethStreams: A Versatile Multi-Sport Streaming Alternative</h3>
+                <p>
+                    <strong>MethStreams</strong> is a widely recognized name in the live sports streaming community, offering a broad range of sports categories. It functions similarly to StreamEast by providing direct links to live events, making it a solid alternative for users looking for MethStreams streams when primary sources are down. The platform covers everything from major US leagues like the NFL and NBA to international soccer, though its interface is generally more ad-heavy.
+                </p>
+                <p>
+                    When exploring MethStreams alternatives, users often appreciate the variety of links provided for a single event. However, StreamEast aims to provide a cleaner, more streamlined experience with fewer intrusive pop-ups. If you are looking for a MethStreams-like schedule but prefer a modern, dark-themed interface that prioritizes active games, our platform is built to serve that exact purpose.
+                </p>
+
+                <h3>CrackStreams: Popular for Combat Sports and Major Leagues</h3>
+                <p>
+                    <strong>CrackStreams</strong> has built a strong reputation, particularly among combat sports fans, for reliable UFC and boxing streams. It also covers major team sports like the NFL, NBA, and MLB. Many users search for CrackStreams alternatives when they want a more stable connection or a less cluttered viewing environment. The site aggregates multiple streams per event, which is great for backup options, but can sometimes lead to slower page loads.
+                </p>
+                <p>
+                    If you are a regular user of CrackStreams for live sports, you will find StreamEast's layout highly intuitive. We focus heavily on live scheduling, ensuring you know exactly when a CrackStreams-hosted event or a StreamEast match is going live. For combat sports and mainstream leagues, keeping both sites bookmarked ensures you always have a reliable backup.
+                </p>
+
+                <h3>BuffStreams: A Veteran in the Live Streaming Space</h3>
+                <p>
+                    <strong>BuffStreams</strong> is one of the older and more established names in the sports streaming aggregator space. It is known for its straightforward list of live events and has a loyal user base that appreciates its consistent coverage of NFL, NBA, and soccer matches. Like many older sites, BuffStreams can sometimes suffer from dead links or heavy advertisement placements.
+                </p>
+                <p>
+                    Searching for BuffStreams alternatives usually means looking for a cleaner UI and faster load times. StreamEast was designed with modern web standards in mind, offering a responsive 16:9 player and a distraction-free schedule. Whether you are comparing BuffStreams vs. StreamEast for football or basketball, our platform prioritizes speed, accurate local timezones, and a seamless mobile experience.
+                </p>
+
+                <h3>NFLBite: The Go-To Destination for Pro Football</h3>
+                <p>
+                    <strong>NFLBite</strong> is a highly specialized platform strictly dedicated to NFL streams. If you are looking for NFLBite alternatives, you likely want a site that offers NFL coverage without restricting you to just one sport. NFLBite is excellent for finding every single Sunday afternoon game, but it lacks the broader sports directory needed for year-round viewing.
+                </p>
+                <p>
+                    StreamEast provides comprehensive NFLBite-style coverage but integrates it into a multi-sport hub. You can easily filter our schedule to show only NFL games, effectively giving you an NFLBite alternative experience with the added benefit of NBA, NHL, and soccer streams available on the same page. This makes it easier to transition from football season to basketball season without changing websites.
+                </p>
+
+                <h3>NFLWebcast: Alternative Feeds for Football Fans</h3>
+                <p>
+                    <strong>NFLWebcast</strong> is another niche site focusing on American football, often providing alternate webcast feeds. Users who search for NFLWebcast alternatives are usually looking for higher quality streams or a more reliable schedule interface. While NFLWebcast gets the job done for specific games, it is not designed to be a comprehensive sports hub.
+                </p>
+                <p>
+                    StreamEast acts as a perfect companion or alternative to NFLWebcast. We provide a clean, real-time list of all NFL matchups, complete with team logos and countdown timers. If an NFLWebcast stream is buffering, you can easily hop over to StreamEast to check if we have an active channel for the same game. Our unified watch page makes finding and reloading alternate feeds incredibly simple.
+                </p>
+
+                <h3>NBABite: Streaming the Hardwood Action</h3>
+                <p>
+                    <strong>NBABite</strong> is the basketball equivalent of NFLBite, dedicating its platform to NBA regular season and playoff games. Fans looking for NBABite alternatives often want to watch other sports like NFL or NHL during the offseason, or they want a faster, less ad-cluttered interface for watching basketball.
+                </p>
+                <p>
+                    With StreamEast, you get an NBABite-like focus on basketball combined with a premium user experience. We list all upcoming NBA games prominently, allowing you to sort by live matches or specific teams. If you are tired of navigating the pop-ups on NBABite and want a sleek, mobile-friendly alternative that gets you straight to the stream, our platform is the ideal solution.
+                </p>
+
+                <h3>CFBStreams: College Football Coverage and Beyond</h3>
+                <p>
+                    <strong>CFBStreams</strong> is dedicated to the massive world of college football. If you are looking for CFBStreams alternatives, you might be trying to watch bowl games, conference championships, or regular-season matchups in a cleaner environment. The sheer volume of college games means these sites can get cluttered and difficult to navigate quickly.
+                </p>
+                <p>
+                    StreamEast serves as a highly effective CFBStreams alternative by integrating NCAAF games directly into our main schedule. You can use our quick filter chips to isolate college football streams from the rest of the sports. This ensures you never miss a kickoff, while still having the flexibility to switch to NFL or other sports once the college games are over.
+                </p>
+
+            </article>
+        </main>
+
+        <!-- ═══ Right Sticky 160×600 Ad ═══ -->
+        <aside class="sidebar sidebar-right" aria-label="Right Sidebar Advertisement">
+            <div class="sidebar-sticky-ad" data-ad-dismissible>
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-box ad-160x600" id="ad-right-160x600">
+                    <button type="button" class="ad-close-btn" data-close-ad aria-label="Close advertisement">&times;</button>
+                    <script>
+                      atOptions = {
+                        'key' : '0c1035914bca0cbf0a11ba6fa3bca62d',
+                        'format' : 'iframe',
+                        'height' : 600,
+                        'width' : 160,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://czernik.org/22/0c1035914bca0cbf0a11ba6fa3bca62d"></script>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-brand">
+            <span class="brand-mark">SE</span>
+            <span class="footer-title">StreamEast</span>
+        </div>
+        <p class="footer-tag">StreamEast — live sports schedule and HD streams for NFL, NCAAF, NBA, NHL, Formula 1, and global soccer.</p>
+        <p class="footer-copy">&copy; 2026 StreamEast. All rights reserved.</p>
+    </footer>
+
+    <!-- Sticky Bottom Floating 728x90 Ad Space -->
+    <div class="ad-floating" id="floatingAd" role="complementary" aria-label="Sticky Floating Advertisement">
+        <div class="ad-floating-inner" id="ad-floating-728x90">
+            <span class="ad-floating-tag">Sticky Ad</span>
+            <button type="button" class="ad-floating-close" id="floatingAdClose" aria-label="Close advertisement">&times;</button>
+            <script>
+              atOptions = {
+                'key' : 'ac7dd06a9baa4a3673e9e69a5405a925',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://czernik.org/22/ac7dd06a9baa4a3673e9e69a5405a925"></script>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
