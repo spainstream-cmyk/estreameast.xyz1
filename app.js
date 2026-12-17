@@ -3,6 +3,7 @@
 
     const SCHEDULE_API = 'https://flyembed-panel.pages.dev/flyembed/matches';
     const CACHE_KEY = 'se_flyembed_cache_v1';
+    const WATCH_BASE_URL = 'https://fmsports.universaltokenforall.st/watch/watch.html';
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -138,7 +139,7 @@
     }
 
     function getWatchHref(m) {
-        if (m.id) return `watch.html?id=${encodeURIComponent(m.id)}`;
+        if (m.id) return `${WATCH_BASE_URL}?id=${encodeURIComponent(m.id)}`;
         return m.iframeUrl || '#';
     }
 
