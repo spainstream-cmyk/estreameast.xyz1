@@ -351,4 +351,110 @@
                     <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">📡</span><span class="brand-link-body"><b>MethStreams</b><span>General live sports streams across NFL, NBA, soccer, and more.</span></span></a>
                     <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">🔥</span><span class="brand-link-body"><b>CrackStreams</b><span>Popular multi-sport streaming hub with NFL, NBA, UFC, and boxing.</span></span></a>
                     <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">📺</span><span class="brand-link-body"><b>BuffStreams</b><span>Widely used live stream aggregator for major US and global sports.</span></span></a>
-                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">🏈</span><span class="brand-link-body"><b>NFLBite</b><span>Ded
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">🏈</span><span class="brand-link-body"><b>NFLBite</b><span>Dedicated NFL live streams, weekly slates, and playoff coverage.</span></span></a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">🎙️</span><span class="brand-link-body"><b>NFLWebcast</b><span>Alternate NFL webcast feeds and game-day schedules.</span></span></a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">🏀</span><span class="brand-link-body"><b>NBABite</b><span>NBA regular season, playoffs, and Finals streams in HD.</span></span></a>
+                    <a href="https://estreameast.xyz" class="brand-link-card" target="_blank" rel="nofollow noopener"><span class="brand-link-icon">🏟️</span><span class="brand-link-body"><b>CFBStreams</b><span>College football streams, bowl games, and conference championships.</span></span></a>
+                </div>
+            `;
+        }
+
+        function renderWatchEvent(item) {
+            const m = item.raw;
+            const matchName = formatMatchName(m);
+            document.title = `${matchName} — Watch Live | StreamEast`;
+
+            if (m.leagueLogo) { leagueIconEl.src = m.leagueLogo; leagueIconEl.alt = m.league || ''; leagueIconEl.hidden = false; }
+            else leagueIconEl.hidden = true;
+
+            leagueNameEl.textContent = m.league || 'Live Sports';
+            titleEl.textContent = matchName;
+
+            if (m.teamOne && m.teamTwo) {
+                teamsEl.hidden = false;
+                teamsEl.innerHTML = `
+                    <span class="watch-team">${m.teamOneLogo ? `<img class="watch-badge-img" src="${esc(m.teamOneLogo)}" alt="${esc(m.teamOne)}" onerror="this.style.display='none'">` : ''}<span>${esc(m.teamOne)}</span></span>
+                    <span class="watch-vs">vs</span>
+                    <span class="watch-team">${m.teamTwoLogo ? `<img class="watch-badge-img" src="${esc(m.teamTwoLogo)}" alt="${esc(m.teamTwo)}" onerror="this.style.display='none'">` : ''}<span>${esc(m.teamTwo)}</span></span>
+                `;
+            } else teamsEl.hidden = true;
+
+            const st = item.statusInfo;
+            statusBadgeEl.className = 'us-status' + (st.cls ? ' ' + st.cls : '');
+            statusBadgeEl.textContent = st.text;
+
+            const streamUrl = m.iframeUrl || '';
+            const chId = getChannelId(streamUrl);
+            if (!streamUrl) {
+                sourcesEl.innerHTML = '<span class="us-sub">Stream opens ~1 hour before match start</span>';
+                placeholderEl.innerHTML = '<b>Stream not active yet</b><span>Streams become active approximately 1 hour before kickoff.</span>';
+                selectSource('');
+            } else {
+                const label = chId ? `Channel ${chId} (HD)` : 'Primary Stream';
+                sourcesEl.innerHTML = `<button type="button" class="watch-btn is-active">${esc(label)}</button>`;
+                selectSource(streamUrl);
+            }
+
+            renderDynamicArticle(item);
+        }
+
+        reloadBtn.addEventListener('click', () => {
+            if (!currentSourceUrl) return;
+            frameEl.src = 'about:blank';
+            setTimeout(() => { frameEl.src = currentSourceUrl; }, 60);
+        });
+
+        async function loadWatchPage() {
+            try {
+                const { events } = await fetchScheduleData();
+                if (!events.length) {
+                    titleEl.textContent = 'No Events Available';
+                    placeholderEl.innerHTML = '<b>No scheduled events found</b><span>Check back soon for upcoming live games.</span>';
+                    if (relatedBox) relatedBox.innerHTML = '<div class="us-empty"><b>No matches right now</b>Check back soon.</div>';
+                    return;
+                }
+                const matched = (requestedId && events.find(e => String(e.raw.id) === requestedId)) || events.find(e => e.isLive) || events[0];
+                renderWatchEvent(matched);
+                if (relatedBox) {
+                    const others = events.filter(e => String(e.raw.id) !== String(matched.raw.id)).slice(0, 12);
+                    relatedBox.innerHTML = others.length ? others.map(m => m._row).join('') : '<div class="us-empty"><b>No other matches listed</b>Check back soon.</div>';
+                }
+            } catch (err) {
+                console.error('Watch FlyEmbed API error:', err);
+                titleEl.textContent = 'Unable to Load Stream';
+                leagueNameEl.textContent = 'Schedule Error';
+                statusBadgeEl.textContent = 'Offline';
+                placeholderEl.innerHTML = '<b>Could not reach FlyEmbed API</b><span>Please check your connection and refresh the page.</span>';
+                if (relatedBox) relatedBox.innerHTML = '<div class="us-empty"><b>Schedule unavailable</b>Please refresh shortly.</div>';
+            }
+        }
+        loadWatchPage();
+    }
+
+    function initAds() {
+        const bar = document.getElementById('floatingAd'), closeBtn = document.getElementById('floatingAdClose');
+        if (bar && closeBtn) closeBtn.addEventListener('click', () => { bar.classList.add('is-hidden'); document.body.classList.add('ad-floating-dismissed'); });
+        document.addEventListener('click', e => {
+            const btn = e.target.closest('[data-close-ad]');
+            if (!btn) return;
+            const container = btn.closest('[data-ad-dismissible]');
+            if (container) container.classList.add('ad-block-hidden');
+        });
+    }
+
+    function setHeaderDate() {
+        const el = document.getElementById('sectionDate');
+        if (!el) return;
+        el.textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function boot() {
+        setHeaderDate();
+        initAds();
+        initHomePage();
+        initWatchPage();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();
